@@ -21,12 +21,18 @@ class UserFactory extends Factory
      *
      * @return array<string, mixed>
      */
+<<<<<<< HEAD
     public function definition(): array
+=======
+
+    public function definition()
+>>>>>>> d75c9f7 (update)
     {
         return [
             'name' => fake()->name(),
             'email' => fake()->unique()->safeEmail(),
             'email_verified_at' => now(),
+<<<<<<< HEAD
             'password' => static::$password ??= Hash::make('password'),
             'remember_token' => Str::random(10),
         ];
@@ -41,4 +47,14 @@ class UserFactory extends Factory
             'email_verified_at' => null,
         ]);
     }
+=======
+            'password' => bcrypt('123456'),
+            'role' => fake()->randomElement(['admin', 'formateur', 'participant']),
+            'phone' => fake()->phoneNumber(),
+            'language' => 'fr',
+            'is_active' => 1,
+            'remember_token' => Str::random(10),
+        ];
+    }
+>>>>>>> d75c9f7 (update)
 }
